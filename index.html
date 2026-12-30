@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAKIB GUILD BOT</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#08090d;color:#f4f4f5;font:16px Arial,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29251b;background:#0d0e12}
+.logo{font-weight:900;letter-spacing:1.5px;color:#e9b949}.pill{border:1px solid #6b5424;border-radius:30px;padding:8px 13px;color:#f1c96b;font-size:12px}
+main{max-width:1050px;margin:42px auto;padding:0 20px}.hero{padding:34px;border:1px solid #47391e;border-radius:18px;background:linear-gradient(135deg,#19160f,#101116 60%);box-shadow:0 12px 40px #0008}
+h1{font-size:clamp(30px,6vw,52px);margin:0 0 12px}.gold{color:#e9b949}.muted{color:#a6a6ad;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.stat,.panel{background:#111319;border:1px solid #292b32;border-radius:14px;padding:20px}.stat strong{display:block;font-size:25px;color:#efc35d;margin-bottom:6px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}button{background:#e9b949;color:#17130a;border:0;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}button.secondary{background:#22242c;color:#eee;border:1px solid #3b3d45}.section{margin-top:28px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #292b32;padding:13px 0}.status{color:#74d9a0;font-size:13px}.note{font-size:13px;color:#85858f;margin-top:18px}@media(max-width:600px){.stats{grid-template-columns:1fr}.hero{padding:24px}header{padding:18px 20px}}
+</style></head>
+<body>
+<header><div class="logo">⚡ RAKIB GUILD BOT</div><span class="pill">GUILD CONTROL PANEL</span></header>
+<main>
+<section class="hero"><div class="pill">WELCOME TO YOUR GUILD</div><h1>Manage Your <span class="gold">Guild</span><br>In One Place</h1><p class="muted">A clean dashboard for your Free Fire guild project. Connect your authorized backend API to enable live guild data and bot controls.</p><div class="actions"><button onclick="document.querySelector('#guilds').scrollIntoView({behavior:'smooth'})">View Guild Panel</button><button class="secondary" onclick="alert('Connect your authorized API in the backend before enabling live controls.')">API Status</button></div></section>
+<section class="stats"><div class="stat"><strong id="guildCount">0</strong>Guilds added</div><div class="stat"><strong>OFFLINE</strong>API connection</div><div class="stat"><strong>READY</strong>Dashboard</div></section>
+<section class="panel section" id="guilds"><h2>Guild Management</h2><p class="muted">Add a guild label for this local demo. This does not connect to or control Free Fire accounts.</p><div class="actions"><input id="guildName" placeholder="Enter guild name" style="flex:1;min-width:180px;padding:12px;border-radius:9px;border:1px solid #41434b;background:#090a0e;color:white"><button onclick="addGuild()">Add Guild</button></div><div id="list"></div><p class="note">Demo mode: entries are stored in this browser only. No passwords or game credentials should be entered here.</p></section>
+</main>
+<script>
+const key='rakibGuildDemo';let guilds=JSON.parse(localStorage.getItem(key)||'[]');
+function render(){document.getElementById('guildCount').textContent=guilds.length;document.getElementById('list').innerHTML=guilds.length?guilds.map((g,i)=>`<div class="row"><span>${escapeHtml(g)}</span><button class="secondary" onclick="removeGuild(${i})">Remove</button></div>`).join(''):'<p class="muted">No guilds added yet.</p>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addGuild(){let el=document.getElementById('guildName'),v=el.value.trim();if(!v)return;guilds.push(v);localStorage.setItem(key,JSON.stringify(guilds));el.value='';render()}
+function removeGuild(i){guilds.splice(i,1);localStorage.setItem(key,JSON.stringify(guilds));render()}render();
+</script></body></html>
